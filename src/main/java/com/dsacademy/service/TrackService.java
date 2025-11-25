@@ -24,21 +24,13 @@ public class TrackService {
      */
     public void addAllItem(List<Item> source, Track track) {
         List<Item> target = track.getItemList();
-        Comparator<Item> cmp = Comparator.comparingInt(Item::getId); //компоратор для sort и binarySearch
-        CollectionUtils utils = new CollectionUtils();
+        Comparator<Item> cmp = Comparator.comparingInt(Item::getId); //компаратор для sort и binarySearch
 
         List<Integer> duplicateIds = new ArrayList<>(); // список для дубликатов
-
-        if (!utils.isSorted(target)) { // метод, который проверяет отсортирован ли список для дальнейшего binarySearch
-            target.sort(cmp);
-        }
-
         for (Item c : source) {
-            int index = Collections.binarySearch(target, c, cmp); //проверка на наличие товаров с таким же id в списке target
 
-            if (index >= 0) {
-                // Пропускаем дубликат
-                duplicateIds.add(c.getId()); // добавляем дубликат если он есть в отдельный список
+            if (target.stream().anyMatch(v -> v.equals(c))) {
+                duplicateIds.add(c.getId());
                 continue;
             }
 
@@ -54,14 +46,14 @@ public class TrackService {
             }
 
             // Вставка
-            int insertPos = -(index + 1);
-            target.add(insertPos, c);
+            target.add(c);
             track.setFullCostItem(track.getFullCostItem() + c.getCost());
             track.setCurrentLoad(track.getCurrentLoad() + c.getWeight());
             track.setCurrentVolume(track.getCurrentVolume() + c.getVolume());
 
             System.out.println("Add item: " + c.getId());
         }
+        target.sort(cmp);
 
         // если были дубликаты выкидаем исключение
         if (!duplicateIds.isEmpty()) {
@@ -70,15 +62,15 @@ public class TrackService {
     }
 
     /**
-     * позволяет добавить одну единицу товара в грузовик.
-     * @param item товар который добавляем
+     * Позволяет добавить одну единицу товара в грузовик.
+     * @param item товар, который добавляем
      * @param track грузовик
      */
     public void addItem(Item item, Track track) {
         List<Item> listItem = track.getItemList();
 
         // проверка на дубликаты внутри грузовика
-        if (listItem.stream().anyMatch(c -> c.getId() == item.getId())) {
+        if (listItem.stream().anyMatch(c -> c.equals(item))) {
             throw new DuplicateItemException(item.getId());
         }
 
@@ -97,13 +89,14 @@ public class TrackService {
     }
 
     /**
-     * метод оптимальной загрузки грузовика.
-     * жадный
+     * Метод оптимальной загрузки грузовика.
+     * Жадный
      *
      * @param source список товара из которого будет осуществлена загрузка
      * @param track объект в который загружаются товары из source
      */
     public void loadTrackOptimally(List<Item> source, Track track) {
+        System.out.println(source);
         if (source == null || track == null) {
             throw new IllegalArgumentException("itemList and track must not be null");
         }

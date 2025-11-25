@@ -1,15 +1,46 @@
 package com.dsacademy.model;
 
+import lombok.*;
+
 import java.util.Objects;
 
 /**
  * класс товара.
  */
+
+
+@Getter
+@ToString
+@EqualsAndHashCode
 public class Item {
+    /**
+     * -- GETTER --
+     *  геттер id.
+     *
+     * @return id
+     */
     private final int id; // идентификатор
     private final double weight; // вес
+    /**
+     * -- GETTER --
+     *  геттер name.
+     *
+     * @return name
+     */
     private final String name; // наименование
+    /**
+     * -- GETTER --
+     *  геттер cost.
+     *
+     * @return cost
+     */
     private final double cost; // стоимость
+    /**
+     * -- GETTER --
+     *  геттер volume.
+     *
+     * @return volume
+     */
     private final double volume; // объем
 
     /**
@@ -30,68 +61,4 @@ public class Item {
         this.cost = cost;
         this.volume = volume;
     }
-
-    /**
-     * геттер id.
-     * @return id
-     */
-    public int getId() {
-        return id;
-    }
-
-    /**
-     * геттер volume.
-     * @return volume
-     */
-    public double getVolume() {
-        return volume;
-    }
-
-    /**
-     * геттер cost.
-     * @return cost
-     */
-    public double getCost() {
-        return cost;
-    }
-
-    /**
-     * геттер name.
-     * @return name
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * геттер weight.
-     * @return weight
-     */
-    public double getWeight() {
-        return weight;
-    }
-
-    @Override
-    public String toString() {
-        return "id: " + getId() + "; Name: " + getName() + "; weight: " + getWeight() + "; volume: " + getVolume() + "; cost:" + getCost();
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true; // Сам себя
-        }
-        if (obj == null || !(obj instanceof Item)) {
-            return false; // Не тот тип или null
-        }
-        Item other = (Item) obj; // Приведение
-        return this.id == other.id; // Сравнение только по id
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(id); // Хеш только от id (согласован с equals)
-    }
-
-
 }

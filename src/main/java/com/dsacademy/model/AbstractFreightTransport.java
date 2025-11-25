@@ -1,23 +1,95 @@
 package com.dsacademy.model;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Класс грузового транспорта.
- * можно масштабировать
+ * Можно масштабировать
  */
+@Getter
+@AllArgsConstructor
 public abstract class AbstractFreightTransport {
+    /**
+     * -- GETTER --
+     *  геттер Type.
+     *
+     * @return type
+     */
     private final String type; // тип грузового транспорта
+    /**
+     * -- GETTER --
+     *  геттер LoadCapacity.
+     *
+     * @return loadCapacity
+     */
     private final double loadCapacity; //грузоподъемность
+    /**
+     * -- GETTER --
+     *  геттер MaxVolume.
+     *
+     * @return maxVolume
+     */
     private final double maxVolume; // максимальная вместимость
+    /**
+     * -- GETTER --
+     *  геттер CurrentVolume.
+     *
+     *
+     * -- SETTER --
+     *  сеттер currentVolume.
+     *
+     @return currentVolume
+      * @param currentVolume
+     */
+    @Setter
     private double currentVolume; //текущий занятый объем
-    private double currentLoad; // тякущая загруженность
+    /**
+     * -- GETTER --
+     *  геттер CurrentLoad.
+     *
+     *
+     * -- SETTER --
+     *  сеттер currentLoad.
+     *
+     @return CurrentLoad
+      * @param currentLoad
+     */
+    @Setter
+    private double currentLoad; // текущая загруженность
+    /**
+     * -- GETTER --
+     *  геттер FullCostItem.
+     *
+     *
+     * -- SETTER --
+     *  сеттер fullCostItem.
+     *
+     @return fullCostItem
+      * @param fullCostItem полная стоимость товаров грузовике
+     */
+    @Setter
     private double fullCostItem; // полная стоимость всего груза
+    /**
+     * -- GETTER --
+     *  геттер ItemList.
+     *
+     *
+     * -- SETTER --
+     *  сеттер ItemList.
+     *
+     @return itemList
+      * @param itemList
+     */
+    @Setter
     private List<Item> itemList = new ArrayList<>(); // для хранения груза
 
     /**
-     * конструктор класса.
+     * Конструктор класса.
      * @param type тип транспорта
      * @param loadCapacity грузоподъемность
      * @param maxVolume максимальная вместимость
@@ -34,91 +106,4 @@ public abstract class AbstractFreightTransport {
         this.fullCostItem = fullCostItem;
     }
 
-    /**
-     * геттер FullCostItem.
-     * @return fullCostItem
-     */
-    public double getFullCostItem() {
-        return fullCostItem;
-    }
-
-    /**
-     * сеттер fullCostItem.
-     * @param fullCostItem полная стоимость товаров грузовике
-     */
-    public void setFullCostItem(double fullCostItem) {
-        this.fullCostItem = fullCostItem;
-    }
-
-    /**
-     * геттер CurrentLoad.
-     * @return CurrentLoad
-     */
-    public double getCurrentLoad() {
-        return currentLoad;
-    }
-
-    /**
-     * геттер ItemList.
-     * @return itemList
-     */
-    public List<Item> getItemList() {
-        return itemList;
-    }
-
-    /**
-     * сеттер ItemList.
-     * @param itemList
-     */
-    public void setItemList(List<Item> itemList) {
-        this.itemList = itemList;
-    }
-
-    /**
-     * геттер CurrentVolume.
-     * @return currentVolume
-     */
-    public double getCurrentVolume() {
-        return currentVolume;
-    }
-
-    /**
-     * геттер MaxVolume.
-     * @return maxVolume
-     */
-    public double getMaxVolume() {
-        return maxVolume;
-    }
-
-    /**
-     * геттер LoadCapacity.
-     * @return loadCapacity
-     */
-    public double getLoadCapacity() {
-        return loadCapacity;
-    }
-
-    /**
-     * геттер Type.
-     * @return type
-     */
-    public String getType() {
-        return type;
-    }
-
-    /**
-     * сеттер currentLoad.
-     * @param currentLoad
-     */
-    public void setCurrentLoad(double currentLoad) {
-        this.currentLoad = currentLoad;
-    }
-
-    /**
-     * сеттер currentVolume.
-     * @param currentVolume
-     */
-    public void setCurrentVolume(double currentVolume) {
-        this.currentVolume = currentVolume;
-    }
 }

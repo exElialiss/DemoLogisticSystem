@@ -24,9 +24,10 @@ public class Main {
         List<Item> itemList = new ArrayList<>();
         itemList.add(new Item(1, 10, "keyboard", 300, 5));
         itemList.add(new Item(2, 20, "phone", 500, 2));
-        itemList.add(new Item(3, 50, "hands clock", 700, 20));
+        itemList.add(new Item(3, 5, "hands clock", 700, 20));
         itemList.add(new Item(4, 15, "laptop", 400, 3));
-        itemList.add(new Item(2, 20, "Phone", 500, 2));
+        itemList.add(new Item(2, 20, "phone", 500, 2));
+//        System.out.println(itemList);
 
         // Создаём трек
         Track track = new Track("track", 100, 50, 0, 0, 0);
